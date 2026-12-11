@@ -1,0 +1,20 @@
+gcc -g   -o server_example_access_control server_example_access_control.c static_model.c rbac_ldap.c -I../../config -I../../hal/inc -I../../src/common/inc -I../../src/mms/inc -I../../src/mms/inc_private -I../../src/mms/asn1 -I../../src/iec61850/inc -I../../src/iec61850/inc_private -I../../src/goose -I../../src/sampled_values -I../../src/logging -I../../src/tls -I../../src/r_session ../../build/libiec61850.a -lpthread -lm -lldap -llber
+server_example_access_control.c: In function ‘connectionHandler’:
+server_example_access_control.c:126:32: warning: implicit declaration of function ‘ClientConnection_getPeerCertificateCN’; did you mean ‘TLSConnection_getPeerCertificate’? [-Wimplicit-function-declaration]
+  126 |         const char* peerName = ClientConnection_getPeerCertificateCN(connection);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                TLSConnection_getPeerCertificate
+server_example_access_control.c:126:32: warning: initialization of ‘const char *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+server_example_access_control.c:132:13: warning: implicit declaration of function ‘ClientConnection_setApplicationContext’ [-Wimplicit-function-declaration]
+  132 |             ClientConnection_setApplicationContext(connection, (void*)(intptr_t)role);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rbac_ldap.c: In function ‘get_role_from_ldap’:
+rbac_ldap.c:60:10: warning: implicit declaration of function ‘ldap_simple_bind_s’; did you mean ‘ldap_sasl_bind_s’? [-Wimplicit-function-declaration]
+   60 |     rc = ldap_simple_bind_s(ld, "uid=admin,ou=people,dc=crysys,dc=hu", "admin_password");
+      |          ^~~~~~~~~~~~~~~~~~
+      |          ldap_sasl_bind_s
+/usr/bin/ld: /tmp/ccjmEVdq.o: in function `connectionHandler':
+/home/crysys/2026-tamas-tovolgyi-adam-61850-sec/src/server/examples/server_example_access_control/server_example_access_control.c:126: undefined reference to `ClientConnection_getPeerCertificateCN'
+/usr/bin/ld: /home/crysys/2026-tamas-tovolgyi-adam-61850-sec/src/server/examples/server_example_access_control/server_example_access_control.c:132: undefined reference to `ClientConnection_setApplicationContext'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:30: server_example_access_control] Error 1

@@ -1,0 +1,278 @@
+\hypertarget{rbac__ldap_8h}{}\doxysection{rbac\+\_\+ldap.\+h File Reference}
+\label{rbac__ldap_8h}\index{rbac\_ldap.h@{rbac\_ldap.h}}
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+Include dependency graph for rbac\+\_\+ldap.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{rbac__ldap_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=304pt]{rbac__ldap_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}}
+\begin{DoxyCompactList}\small\item\em Az LDAP-\/lekérdezés alatt az \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrát töltjük fel értékkel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_ac1119f489cbf182e17bc2c3a49d9695d}{RIGHT\+\_\+\+VIEW}}~(1u $<$$<$ 0)
+\begin{DoxyCompactList}\small\item\em A jogokhoz tartozó azonosítók bitshiftelt értékei. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_acabe480ddccd90299a777eaae56762b0}{RIGHT\+\_\+\+READ}}~(1u $<$$<$ 1)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_ace9d5d7f50d3373a1f630db83e7f1d13}{RIGHT\+\_\+\+DATASET}}~(1u $<$$<$ 2)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a0d271d548c4a8a9117a51701658c1ca6}{RIGHT\+\_\+\+REPORTING}}~(1u $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a84a786cc954b71cbc2dd180d1b674268}{RIGHT\+\_\+\+FILEREAD}}~(1u $<$$<$ 4)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a2f7d71bdaccf0a8743beef9de104c8a9}{RIGHT\+\_\+\+FILEWRITE}}~(1u $<$$<$ 5)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a6348230dc6ae028ec573c6d4868a3d68}{RIGHT\+\_\+\+FILEMNGT}}~(1u $<$$<$ 6)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a7be128a610a8c383462b4caec8268c64}{RIGHT\+\_\+\+CONTROL}}~(1u $<$$<$ 7)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_af78e3f9f696f3626ad5bbf9c39a694e8}{RIGHT\+\_\+\+CONFIG}}~(1u $<$$<$ 8)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_ab9b24a023e16326ec27d3abcb2e72001}{RIGHT\+\_\+\+SETTINGGRP}}~(1u $<$$<$ 9)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_ac10a943d34cc34b93f74b8b009eca24f}{RIGHT\+\_\+\+SECURITY}}~(1u $<$$<$ 10)
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a089e426e175f79c3e8643533449c6aff}{ROLE\+\_\+\+VIEWER}}~0
+\begin{DoxyCompactList}\small\item\em A jogkörökhöz tartozó azonosítók (késebbi role\+ID-\/k) \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_ac9fde5183ba873aee725a575a988717c}{ROLE\+\_\+\+OPERATOR}}~1
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a33f130baf8e46e8379c6f2a0b91552c5}{ROLE\+\_\+\+ENGINEER}}~2
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_aa47a2eead70238637fb19adc0b8cb862}{ROLE\+\_\+\+INSTALLER}}~3
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a5a7f084990ad671510cb31ed42bcc61d}{ROLE\+\_\+\+SECADM}}~4
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a554b3a08c660db3b0b3dd5ad4be6f95f}{ROLE\+\_\+\+SECAUD}}~5
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_a5f1629102265fac11a48b5bf0cce5388}{ROLE\+\_\+\+RBACMNT}}~6
+\item 
+\#define \mbox{\hyperlink{rbac__ldap_8h_af8aac6c5e437bdaa4be57cb7e03341e6}{MAX\+\_\+\+LDAP\+\_\+\+ROLES}}~16
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{rbac__ldap_8h_a3335f4246183bf189f94cbf6d1251b9a}{get\+\_\+rights\+\_\+for\+\_\+role}} (int role\+ID)
+\begin{DoxyCompactList}\small\item\em A jogkörhöz tartozó ID alapján bitshift módszerrel össze vagyolja a jogkörhöz tartozó jogosultságokat. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{rbac__ldap_8h_a187a8cfe025f52a996a417618cf47e76}{has\+\_\+permission}} (int role\+ID, uint32\+\_\+t required\+\_\+right)
+\item 
+bool \mbox{\hyperlink{rbac__ldap_8h_af37fdf7c8dcfa9f5bd3b0a97f6a1dafd}{has\+\_\+rights}} (uint32\+\_\+t rights, uint32\+\_\+t required\+\_\+right)
+\begin{DoxyCompactList}\small\item\em Egyik bemenete a jog, amely az adott feladathoz kell (pl.\+: file írás/olvasás), másik bemenete a klienshez tartozó rights értéke. Ellenőrzi, hogy a kettő fedi-\/e egymást. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{rbac__ldap_8h_ad0655ba9fa24d4e4a0ade96661614f15}{get\+\_\+roles\+\_\+from\+\_\+ldap}} (const char $\ast$username, \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$role\+Set)
+\begin{DoxyCompactList}\small\item\em Az előző függvények itt \char`\"{}érnek össze\char`\"{}. A környezeti változók alapján kiépít egy LDAP kapcsolatot. Elvégzi a bind-\/ot, majd megkeresi a kliens DN-\/jét, ezután lekéri a hozzá tartozó jogköröket, amelyek adatait egy \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrába menti ki. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{rbac__ldap_8h_af8aac6c5e437bdaa4be57cb7e03341e6}\label{rbac__ldap_8h_af8aac6c5e437bdaa4be57cb7e03341e6}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!MAX\_LDAP\_ROLES@{MAX\_LDAP\_ROLES}}
+\index{MAX\_LDAP\_ROLES@{MAX\_LDAP\_ROLES}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_LDAP\_ROLES}{MAX\_LDAP\_ROLES}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+LDAP\+\_\+\+ROLES~16}
+
+\mbox{\Hypertarget{rbac__ldap_8h_af78e3f9f696f3626ad5bbf9c39a694e8}\label{rbac__ldap_8h_af78e3f9f696f3626ad5bbf9c39a694e8}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_CONFIG@{RIGHT\_CONFIG}}
+\index{RIGHT\_CONFIG@{RIGHT\_CONFIG}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_CONFIG}{RIGHT\_CONFIG}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+CONFIG~(1u $<$$<$ 8)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a7be128a610a8c383462b4caec8268c64}\label{rbac__ldap_8h_a7be128a610a8c383462b4caec8268c64}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_CONTROL@{RIGHT\_CONTROL}}
+\index{RIGHT\_CONTROL@{RIGHT\_CONTROL}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_CONTROL}{RIGHT\_CONTROL}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+CONTROL~(1u $<$$<$ 7)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_ace9d5d7f50d3373a1f630db83e7f1d13}\label{rbac__ldap_8h_ace9d5d7f50d3373a1f630db83e7f1d13}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_DATASET@{RIGHT\_DATASET}}
+\index{RIGHT\_DATASET@{RIGHT\_DATASET}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_DATASET}{RIGHT\_DATASET}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+DATASET~(1u $<$$<$ 2)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a6348230dc6ae028ec573c6d4868a3d68}\label{rbac__ldap_8h_a6348230dc6ae028ec573c6d4868a3d68}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_FILEMNGT@{RIGHT\_FILEMNGT}}
+\index{RIGHT\_FILEMNGT@{RIGHT\_FILEMNGT}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_FILEMNGT}{RIGHT\_FILEMNGT}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+FILEMNGT~(1u $<$$<$ 6)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a84a786cc954b71cbc2dd180d1b674268}\label{rbac__ldap_8h_a84a786cc954b71cbc2dd180d1b674268}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_FILEREAD@{RIGHT\_FILEREAD}}
+\index{RIGHT\_FILEREAD@{RIGHT\_FILEREAD}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_FILEREAD}{RIGHT\_FILEREAD}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+FILEREAD~(1u $<$$<$ 4)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a2f7d71bdaccf0a8743beef9de104c8a9}\label{rbac__ldap_8h_a2f7d71bdaccf0a8743beef9de104c8a9}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_FILEWRITE@{RIGHT\_FILEWRITE}}
+\index{RIGHT\_FILEWRITE@{RIGHT\_FILEWRITE}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_FILEWRITE}{RIGHT\_FILEWRITE}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+FILEWRITE~(1u $<$$<$ 5)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_acabe480ddccd90299a777eaae56762b0}\label{rbac__ldap_8h_acabe480ddccd90299a777eaae56762b0}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_READ@{RIGHT\_READ}}
+\index{RIGHT\_READ@{RIGHT\_READ}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_READ}{RIGHT\_READ}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+READ~(1u $<$$<$ 1)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a0d271d548c4a8a9117a51701658c1ca6}\label{rbac__ldap_8h_a0d271d548c4a8a9117a51701658c1ca6}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_REPORTING@{RIGHT\_REPORTING}}
+\index{RIGHT\_REPORTING@{RIGHT\_REPORTING}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_REPORTING}{RIGHT\_REPORTING}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+REPORTING~(1u $<$$<$ 3)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_ac10a943d34cc34b93f74b8b009eca24f}\label{rbac__ldap_8h_ac10a943d34cc34b93f74b8b009eca24f}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_SECURITY@{RIGHT\_SECURITY}}
+\index{RIGHT\_SECURITY@{RIGHT\_SECURITY}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_SECURITY}{RIGHT\_SECURITY}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+SECURITY~(1u $<$$<$ 10)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_ab9b24a023e16326ec27d3abcb2e72001}\label{rbac__ldap_8h_ab9b24a023e16326ec27d3abcb2e72001}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_SETTINGGRP@{RIGHT\_SETTINGGRP}}
+\index{RIGHT\_SETTINGGRP@{RIGHT\_SETTINGGRP}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_SETTINGGRP}{RIGHT\_SETTINGGRP}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+SETTINGGRP~(1u $<$$<$ 9)}
+
+\mbox{\Hypertarget{rbac__ldap_8h_ac1119f489cbf182e17bc2c3a49d9695d}\label{rbac__ldap_8h_ac1119f489cbf182e17bc2c3a49d9695d}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!RIGHT\_VIEW@{RIGHT\_VIEW}}
+\index{RIGHT\_VIEW@{RIGHT\_VIEW}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{RIGHT\_VIEW}{RIGHT\_VIEW}}
+{\footnotesize\ttfamily \#define RIGHT\+\_\+\+VIEW~(1u $<$$<$ 0)}
+
+
+
+A jogokhoz tartozó azonosítók bitshiftelt értékei. 
+
+\mbox{\Hypertarget{rbac__ldap_8h_a33f130baf8e46e8379c6f2a0b91552c5}\label{rbac__ldap_8h_a33f130baf8e46e8379c6f2a0b91552c5}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_ENGINEER@{ROLE\_ENGINEER}}
+\index{ROLE\_ENGINEER@{ROLE\_ENGINEER}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_ENGINEER}{ROLE\_ENGINEER}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+ENGINEER~2}
+
+\mbox{\Hypertarget{rbac__ldap_8h_aa47a2eead70238637fb19adc0b8cb862}\label{rbac__ldap_8h_aa47a2eead70238637fb19adc0b8cb862}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_INSTALLER@{ROLE\_INSTALLER}}
+\index{ROLE\_INSTALLER@{ROLE\_INSTALLER}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_INSTALLER}{ROLE\_INSTALLER}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+INSTALLER~3}
+
+\mbox{\Hypertarget{rbac__ldap_8h_ac9fde5183ba873aee725a575a988717c}\label{rbac__ldap_8h_ac9fde5183ba873aee725a575a988717c}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_OPERATOR@{ROLE\_OPERATOR}}
+\index{ROLE\_OPERATOR@{ROLE\_OPERATOR}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_OPERATOR}{ROLE\_OPERATOR}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+OPERATOR~1}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a5f1629102265fac11a48b5bf0cce5388}\label{rbac__ldap_8h_a5f1629102265fac11a48b5bf0cce5388}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_RBACMNT@{ROLE\_RBACMNT}}
+\index{ROLE\_RBACMNT@{ROLE\_RBACMNT}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_RBACMNT}{ROLE\_RBACMNT}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+RBACMNT~6}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a5a7f084990ad671510cb31ed42bcc61d}\label{rbac__ldap_8h_a5a7f084990ad671510cb31ed42bcc61d}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_SECADM@{ROLE\_SECADM}}
+\index{ROLE\_SECADM@{ROLE\_SECADM}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_SECADM}{ROLE\_SECADM}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+SECADM~4}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a554b3a08c660db3b0b3dd5ad4be6f95f}\label{rbac__ldap_8h_a554b3a08c660db3b0b3dd5ad4be6f95f}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_SECAUD@{ROLE\_SECAUD}}
+\index{ROLE\_SECAUD@{ROLE\_SECAUD}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_SECAUD}{ROLE\_SECAUD}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+SECAUD~5}
+
+\mbox{\Hypertarget{rbac__ldap_8h_a089e426e175f79c3e8643533449c6aff}\label{rbac__ldap_8h_a089e426e175f79c3e8643533449c6aff}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!ROLE\_VIEWER@{ROLE\_VIEWER}}
+\index{ROLE\_VIEWER@{ROLE\_VIEWER}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{ROLE\_VIEWER}{ROLE\_VIEWER}}
+{\footnotesize\ttfamily \#define ROLE\+\_\+\+VIEWER~0}
+
+
+
+A jogkörökhöz tartozó azonosítók (késebbi role\+ID-\/k) 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{rbac__ldap_8h_a3335f4246183bf189f94cbf6d1251b9a}\label{rbac__ldap_8h_a3335f4246183bf189f94cbf6d1251b9a}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!get\_rights\_for\_role@{get\_rights\_for\_role}}
+\index{get\_rights\_for\_role@{get\_rights\_for\_role}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{get\_rights\_for\_role()}{get\_rights\_for\_role()}}
+{\footnotesize\ttfamily uint32\+\_\+t get\+\_\+rights\+\_\+for\+\_\+role (\begin{DoxyParamCaption}\item[{int}]{role\+ID }\end{DoxyParamCaption})}
+
+
+
+A jogkörhöz tartozó ID alapján bitshift módszerrel össze vagyolja a jogkörhöz tartozó jogosultságokat. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em role\+ID} & A jogkörhöz tartozó ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t a bitshift végeredményeként kapott 32 bites szám. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8h_ad0655ba9fa24d4e4a0ade96661614f15}\label{rbac__ldap_8h_ad0655ba9fa24d4e4a0ade96661614f15}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!get\_roles\_from\_ldap@{get\_roles\_from\_ldap}}
+\index{get\_roles\_from\_ldap@{get\_roles\_from\_ldap}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{get\_roles\_from\_ldap()}{get\_roles\_from\_ldap()}}
+{\footnotesize\ttfamily bool get\+\_\+roles\+\_\+from\+\_\+ldap (\begin{DoxyParamCaption}\item[{const char $\ast$}]{username,  }\item[{\mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$}]{role\+Set }\end{DoxyParamCaption})}
+
+
+
+Az előző függvények itt \char`\"{}érnek össze\char`\"{}. A környezeti változók alapján kiépít egy LDAP kapcsolatot. Elvégzi a bind-\/ot, majd megkeresi a kliens DN-\/jét, ezután lekéri a hozzá tartozó jogköröket, amelyek adatait egy \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrába menti ki. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & A keresendő kliens neve. \\
+\hline
+{\em role\+Set} & A kapcsolat felépítése alatt használt struktúra, amely az RBAC adatokat tartalmazza. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true True-\/val tér vissza, ha sikeres volt a klienshez tartozó jogkörök azonosítása. 
+
+false Ha bármely bemenet üres
+\begin{DoxyItemize}
+\item ha nem sikerült az LDAP kapcsolat kiépítése, vagy a bind
+\item esetleg a klienst nem lehetett megtalálni és nincs hozzárendelve csoport, false-\/szal tér vissza. 
+\end{DoxyItemize}
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8h_a187a8cfe025f52a996a417618cf47e76}\label{rbac__ldap_8h_a187a8cfe025f52a996a417618cf47e76}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!has\_permission@{has\_permission}}
+\index{has\_permission@{has\_permission}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{has\_permission()}{has\_permission()}}
+{\footnotesize\ttfamily bool has\+\_\+permission (\begin{DoxyParamCaption}\item[{int}]{role\+ID,  }\item[{uint32\+\_\+t}]{required\+\_\+right }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{rbac__ldap_8h_af37fdf7c8dcfa9f5bd3b0a97f6a1dafd}\label{rbac__ldap_8h_af37fdf7c8dcfa9f5bd3b0a97f6a1dafd}} 
+\index{rbac\_ldap.h@{rbac\_ldap.h}!has\_rights@{has\_rights}}
+\index{has\_rights@{has\_rights}!rbac\_ldap.h@{rbac\_ldap.h}}
+\doxysubsubsection{\texorpdfstring{has\_rights()}{has\_rights()}}
+{\footnotesize\ttfamily bool has\+\_\+rights (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{rights,  }\item[{uint32\+\_\+t}]{required\+\_\+right }\end{DoxyParamCaption})}
+
+
+
+Egyik bemenete a jog, amely az adott feladathoz kell (pl.\+: file írás/olvasás), másik bemenete a klienshez tartozó rights értéke. Ellenőrzi, hogy a kettő fedi-\/e egymást. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rights} & A kliens jogai. \\
+\hline
+{\em required\+\_\+right} & A szükséges jogosultság, amely a feladathoz kell. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true A kliens jogosult a feladatra 
+
+false A kliens nem jogosult a feladatra. 
+\end{DoxyReturn}

@@ -1,0 +1,519 @@
+\hypertarget{server__example__access__control_8c}{}\doxysection{server\+\_\+example\+\_\+access\+\_\+control.\+c File Reference}
+\label{server__example__access__control_8c}\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+{\ttfamily \#include \char`\"{}hal\+\_\+thread.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}iec61850\+\_\+server.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}iso\+\_\+connection\+\_\+parameters.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}rbac\+\_\+ldap.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}static\+\_\+model.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}tls\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}mbedtls/oid.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}mbedtls/x509\+\_\+crt.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$signal.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for server\+\_\+example\+\_\+access\+\_\+control.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{server__example__access__control_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSecurityContext}{Security\+Context}}
+\begin{DoxyCompactList}\small\item\em Miután az LDAP lekérdezés megtörtént a get\+\_\+roles\+\_\+from\+\_\+ldap-\/pal, utána a program egy Security\+Context-\/ben struktúrában tárolja a klienshez tartozó RBAC attribútumokat. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{server__example__access__control_8c_a0e36ef2d0158a85dcf06a4c7799c8792}{TLS\+\_\+\+CA\+\_\+\+CERT\+\_\+\+FILE}}~\char`\"{}ca.\+crt\char`\"{}
+\item 
+\#define \mbox{\hyperlink{server__example__access__control_8c_a53a4320ea86fd6999758032e87a99632}{TLS\+\_\+\+SERVER\+\_\+\+CERT\+\_\+\+FILE}}~\char`\"{}server.\+crt\char`\"{}
+\item 
+\#define \mbox{\hyperlink{server__example__access__control_8c_ac5144ef8f70c2aff66c4d6694680ad8b}{TLS\+\_\+\+SERVER\+\_\+\+KEY\+\_\+\+FILE}}~\char`\"{}server.\+key\char`\"{}
+\item 
+\#define \mbox{\hyperlink{server__example__access__control_8c_abd0f710efdb24ff9b600bca472fa83d8}{TLS\+\_\+\+PORT}}~61850
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{server__example__access__control_8c_ae8b142fc445e08e0a0d85a6f0f67a15f}{extract\+CNFrom\+Der}} (const uint8\+\_\+t $\ast$cert\+Der, size\+\_\+t cert\+Len, char $\ast$cn\+Buf, size\+\_\+t cn\+Buf\+Len)
+\begin{DoxyCompactList}\small\item\em A függvény a klienstől kapott cert-\/ből kiolvassa a CN (common name) értékét. Létrehoz egy x509 cert típusú változót -\/$>$ ha sikertelen, kilép a függvényből Ha sikeres, megpróbálja kiolvasni a cert-\/ből a \textquotesingle{}name\textquotesingle{} field-\/et. \end{DoxyCompactList}\item 
+static uint32\+\_\+t \mbox{\hyperlink{server__example__access__control_8c_ac22857a4587165007e1e409bd5995766}{get\+Rights\+From\+Connection}} (Client\+Connection connection)
+\begin{DoxyCompactList}\small\item\em Visszaadja a paraméterként megadott kapcsolathoz tartozó Security\+Context-\/ben lévő rights-\/ot, ami 32 biten tárolja a jogokat. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{server__example__access__control_8c_a4f6c9865ad5b886b862e046a3a782986}{print\+Roles}} (const \mbox{\hyperlink{structSecurityContext}{Security\+Context}} $\ast$ctx)
+\begin{DoxyCompactList}\small\item\em A paraméterként megadott Security\+Context-\/ben lévő jogköröket írja ki a konzolra. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{server__example__access__control_8c_a2fe67266af6985c3f8fcfdc3d495c8d7}{authenticator}} (void $\ast$parameter, Acse\+Authentication\+Parameter auth\+Parameter, void $\ast$$\ast$security\+Token, Iso\+Application\+Reference $\ast$app\+Reference)
+\begin{DoxyCompactList}\small\item\em Ez a függvény hitelesíti a klienst. Ellenőrzi, hogy a hitelesítés TLS alapú-\/e. Kinyeri a CN mezőt a extract\+CNFrom\+Der függvénnyel, lekéri a kliens jogosultságait, majd létrehoz egy \mbox{\hyperlink{structSecurityContext}{Security\+Context}} objektumot, amelybe eltárolja az LDAP kérés alatt összeállított \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrát. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{server__example__access__control_8c_aa0bd1ed4ed81822b72a2b4fb9acba63f}{sigint\+\_\+handler}} (int signal\+Id)
+\begin{DoxyCompactList}\small\item\em Megszakítási kéréseket kezelő függvény. Ctrl+C esetén a kilépés előtt felszabadítja az szükséges erőforrásokat, meggátolva ezzel a helytelen kilépést. \end{DoxyCompactList}\item 
+static const char $\ast$ \mbox{\hyperlink{server__example__access__control_8c_aa0ffe5675e107f6471db97b16717ab5e}{ACSIClass\+To\+Str}} (ACSIClass acsi\+Class)
+\begin{DoxyCompactList}\small\item\em ACSIClass (Abstract Communication Service Interface) bemenetből csinál karakterláncot. Ezt később logoláshoz lehet használni, hogy könnyebben lehessen olvasni a ACSI-\/k értékeit. \end{DoxyCompactList}\item 
+static Control\+Handler\+Result \mbox{\hyperlink{server__example__access__control_8c_a44dca23310c03d7cb6e89d6326b13fb9}{control\+Handler\+For\+Binary\+Output}} (Control\+Action action, void $\ast$parameter, Mms\+Value $\ast$value, bool test)
+\begin{DoxyCompactList}\small\item\em Amikor a kliens ACSI Control művelete szeretne végezni, ez a függvény fut le. Feladata, hogy frissítse az objektum állapotát és logolja a frissítés időpontját is. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{server__example__access__control_8c_ab8b8a4ff5ebad33fa13707b678e43630}{connection\+Handler}} (Ied\+Server self, Client\+Connection connection, bool connected, void $\ast$parameter)
+\begin{DoxyCompactList}\small\item\em A kliens-\/szerver kapcsolatért felelős függvény. Gondoskodik a kapcsolatok létrejöveteléről és bontásáról, valamint az esetleges TLS titkosításról is. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{server__example__access__control_8c_a37bde1b7840c1c42a52bd21a3e918f25}{control\+Block\+Access\+Handler}} (void $\ast$parameter, Client\+Connection connection, ACSIClass acsi\+Class, Logical\+Device $\ast$ld, Logical\+Node $\ast$ln, const char $\ast$object\+Name, const char $\ast$sub\+Object\+Name, Ied\+Server\+\_\+\+Control\+Block\+Access\+Type access\+Type)
+\begin{DoxyCompactList}\small\item\em A függvény az LDAP-\/ból lekért jogosultságok alapján eldönti, hogy van-\/e joga a kliensnek a Reporting vagy Controlling objektumokat írni, vagy olvasni. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{server__example__access__control_8c_a271a9e9a6ab54a9e97baed041a785d96}{rcb\+Event\+Handler}} (void $\ast$parameter, Report\+Control\+Block $\ast$rcb, Client\+Connection connection, Ied\+Server\+\_\+\+RCBEvent\+Type event, const char $\ast$parameter\+Name, Mms\+Data\+Access\+Error service\+Error)
+\begin{DoxyCompactList}\small\item\em A naplózáshoz tartozó handler. Az event paraméter alapján eldönti, hogy az adott eseményt engedélyezni, esetleg írni-\/olvasni szeretné-\/e a kliens. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{server__example__access__control_8c_a5ccaf896a7ff8c7ae023479afe60bd0a}{data\+Set\+Access\+Handler}} (void $\ast$parameter, Client\+Connection connection, Ied\+Server\+\_\+\+Data\+Set\+Operation operation, const char $\ast$dataset\+Ref)
+\begin{DoxyCompactList}\small\item\em Szabályozza az adatkészletek elérését. Mivel olvasáshoz, illetve az adatok módosításához és törléséhez más-\/más szintű jogkör szükséges, ezért ezt szükséges egy függvénnyel ellenőrizni. \end{DoxyCompactList}\item 
+static Mms\+Data\+Access\+Error \mbox{\hyperlink{server__example__access__control_8c_a87e51ae0712c0f5700dbe0c5488aff7c}{config\+Write\+Access\+Handler}} (Data\+Attribute $\ast$data\+Attribute, Mms\+Value $\ast$value, Client\+Connection connection, void $\ast$parameter)
+\begin{DoxyCompactList}\small\item\em Ez a függvény ellenőrzi, hogy a kliens jogosult-\/e a szerver paramétereit módosítani. A művelet elvégzéséhez RIGHT\+\_\+\+CONFIG jogosultság kell. \end{DoxyCompactList}\item 
+static Mms\+Data\+Access\+Error \mbox{\hyperlink{server__example__access__control_8c_a515efc2c5aed6b3a87425c3524d5631b}{security\+Write\+Access\+Handler}} (Data\+Attribute $\ast$data\+Attribute, Mms\+Value $\ast$value, Client\+Connection connection, void $\ast$parameter)
+\begin{DoxyCompactList}\small\item\em A biztonsági beállítások módosításához szükséges callback függvény. Ez korlátozza a hozzáférést az olyan attribútumokhoz, amelyek nagyobb biztonságot igényelnek (hozzáférési listák, biztonsági naplók). Csak a RIGHT\+\_\+\+SECURITY jogosultsággal rendelkező kliens kaphat ehhez jogot. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{server__example__access__control_8c_af189975138b4ee7d515f95b53f4ddb82}{list\+Objects\+Access\+Handler}} (void $\ast$parameter, Client\+Connection connection, ACSIClass acsi\+Class, Logical\+Device $\ast$ld, Logical\+Node $\ast$ln, const char $\ast$object\+Name, const char $\ast$sub\+Object\+Name, Functional\+Constraint fc)
+\begin{DoxyCompactList}\small\item\em A függvény azt ellenőrzi, hogy a kliensnek van-\/e joga megtekinteni az objektumokat. A paraméterként megadott Client\+Connection-\/ből kiszedi a jogokat és ha benne van a RIGHT\+\_\+\+WRITE, akkor engedélyezi az olvasást. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{server__example__access__control_8c_af0411754749f22809b0e295be398451d}{directory\+Access\+Handler}} (void $\ast$parameter, Client\+Connection connection, Ied\+Server\+\_\+\+Directory\+Category category, Logical\+Device $\ast$logical\+Device)
+\begin{DoxyCompactList}\small\item\em Ez a függvény ellenőrzi, hogy a kliensnek van-\/e joga az objektumokat tartalmazó directory feltérképezésére. Például, hogy tud-\/e Logical Device-\/t, Data\+Set-\/et, vagy adatokat listázni. Kilistázza az LD-\/ket, a Data\+Seteket, a Data-\/kat és a Logokat, ha a kliens rendelkezik RIGHT\+\_\+\+VIEW joggal. \end{DoxyCompactList}\item 
+static Mms\+Data\+Access\+Error \mbox{\hyperlink{server__example__access__control_8c_a08f2b8994a95504ba5b0c174109377e4}{read\+Access\+Handler}} (Logical\+Device $\ast$ld, Logical\+Node $\ast$ln, Data\+Object $\ast$data\+Object, Functional\+Constraint fc, Client\+Connection connection, void $\ast$parameter)
+\begin{DoxyCompactList}\small\item\em Ez a függvény akkor fut le, amikor a kliens egy adatot akar kiolvasni. Ellenőrzi, hogy a kliens rendelkezik-\/e a RIGHT\+\_\+\+READ jogosultsággal és, ha igen, abban az esetben engedélyezi az objektum kiolvasását. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{server__example__access__control_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char $\ast$$\ast$argv)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static int \mbox{\hyperlink{server__example__access__control_8c_a2f45113638a0b749a8a205d2cd7fb42b}{running}} = 0
+\item 
+static Ied\+Server \mbox{\hyperlink{server__example__access__control_8c_abbb0104d683358d125c4bb90a16a4e78}{ied\+Server}} = NULL
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{server__example__access__control_8c_a0e36ef2d0158a85dcf06a4c7799c8792}\label{server__example__access__control_8c_a0e36ef2d0158a85dcf06a4c7799c8792}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!TLS\_CA\_CERT\_FILE@{TLS\_CA\_CERT\_FILE}}
+\index{TLS\_CA\_CERT\_FILE@{TLS\_CA\_CERT\_FILE}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{TLS\_CA\_CERT\_FILE}{TLS\_CA\_CERT\_FILE}}
+{\footnotesize\ttfamily \#define TLS\+\_\+\+CA\+\_\+\+CERT\+\_\+\+FILE~\char`\"{}ca.\+crt\char`\"{}}
+
+\mbox{\Hypertarget{server__example__access__control_8c_abd0f710efdb24ff9b600bca472fa83d8}\label{server__example__access__control_8c_abd0f710efdb24ff9b600bca472fa83d8}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!TLS\_PORT@{TLS\_PORT}}
+\index{TLS\_PORT@{TLS\_PORT}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{TLS\_PORT}{TLS\_PORT}}
+{\footnotesize\ttfamily \#define TLS\+\_\+\+PORT~61850}
+
+\mbox{\Hypertarget{server__example__access__control_8c_a53a4320ea86fd6999758032e87a99632}\label{server__example__access__control_8c_a53a4320ea86fd6999758032e87a99632}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!TLS\_SERVER\_CERT\_FILE@{TLS\_SERVER\_CERT\_FILE}}
+\index{TLS\_SERVER\_CERT\_FILE@{TLS\_SERVER\_CERT\_FILE}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{TLS\_SERVER\_CERT\_FILE}{TLS\_SERVER\_CERT\_FILE}}
+{\footnotesize\ttfamily \#define TLS\+\_\+\+SERVER\+\_\+\+CERT\+\_\+\+FILE~\char`\"{}server.\+crt\char`\"{}}
+
+\mbox{\Hypertarget{server__example__access__control_8c_ac5144ef8f70c2aff66c4d6694680ad8b}\label{server__example__access__control_8c_ac5144ef8f70c2aff66c4d6694680ad8b}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!TLS\_SERVER\_KEY\_FILE@{TLS\_SERVER\_KEY\_FILE}}
+\index{TLS\_SERVER\_KEY\_FILE@{TLS\_SERVER\_KEY\_FILE}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{TLS\_SERVER\_KEY\_FILE}{TLS\_SERVER\_KEY\_FILE}}
+{\footnotesize\ttfamily \#define TLS\+\_\+\+SERVER\+\_\+\+KEY\+\_\+\+FILE~\char`\"{}server.\+key\char`\"{}}
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{server__example__access__control_8c_aa0ffe5675e107f6471db97b16717ab5e}\label{server__example__access__control_8c_aa0ffe5675e107f6471db97b16717ab5e}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!ACSIClassToStr@{ACSIClassToStr}}
+\index{ACSIClassToStr@{ACSIClassToStr}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{ACSIClassToStr()}{ACSIClassToStr()}}
+{\footnotesize\ttfamily static const char$\ast$ ACSIClass\+To\+Str (\begin{DoxyParamCaption}\item[{ACSIClass}]{acsi\+Class }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+ACSIClass (Abstract Communication Service Interface) bemenetből csinál karakterláncot. Ezt később logoláshoz lehet használni, hogy könnyebben lehessen olvasni a ACSI-\/k értékeit. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em acsi\+Class} & A konvertálandó ACSI objektum. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+const char$\ast$ Az ACSI neve. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_a2fe67266af6985c3f8fcfdc3d495c8d7}\label{server__example__access__control_8c_a2fe67266af6985c3f8fcfdc3d495c8d7}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!authenticator@{authenticator}}
+\index{authenticator@{authenticator}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{authenticator()}{authenticator()}}
+{\footnotesize\ttfamily static bool authenticator (\begin{DoxyParamCaption}\item[{void $\ast$}]{parameter,  }\item[{Acse\+Authentication\+Parameter}]{auth\+Parameter,  }\item[{void $\ast$$\ast$}]{security\+Token,  }\item[{Iso\+Application\+Reference $\ast$}]{app\+Reference }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Ez a függvény hitelesíti a klienst. Ellenőrzi, hogy a hitelesítés TLS alapú-\/e. Kinyeri a CN mezőt a extract\+CNFrom\+Der függvénnyel, lekéri a kliens jogosultságait, majd létrehoz egy \mbox{\hyperlink{structSecurityContext}{Security\+Context}} objektumot, amelybe eltárolja az LDAP kérés alatt összeállított \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrát. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parameter} & A libiec61850 által definiált általános pointer, nincs használva. \\
+\hline
+{\em auth\+Parameter} & A kliens tanúsítványát tartalmazó objektum. \\
+\hline
+{\em security\+Token} & Ide fog mentődnia \mbox{\hyperlink{structSecurityContext}{Security\+Context}} \\
+\hline
+{\em app\+Reference} & ISO alkalmazási hivatkozás, nincs használva. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Sikeres lefutás esetén true-\/val tér vissza. 
+
+false Sikertelen lefutás esetén false-\/szal tér vissza. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_a87e51ae0712c0f5700dbe0c5488aff7c}\label{server__example__access__control_8c_a87e51ae0712c0f5700dbe0c5488aff7c}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!configWriteAccessHandler@{configWriteAccessHandler}}
+\index{configWriteAccessHandler@{configWriteAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{configWriteAccessHandler()}{configWriteAccessHandler()}}
+{\footnotesize\ttfamily static Mms\+Data\+Access\+Error config\+Write\+Access\+Handler (\begin{DoxyParamCaption}\item[{Data\+Attribute $\ast$}]{data\+Attribute,  }\item[{Mms\+Value $\ast$}]{value,  }\item[{Client\+Connection}]{connection,  }\item[{void $\ast$}]{parameter }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Ez a függvény ellenőrzi, hogy a kliens jogosult-\/e a szerver paramétereit módosítani. A művelet elvégzéséhez RIGHT\+\_\+\+CONFIG jogosultság kell. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data\+Attribute} & A módosítandó attribútumra mutató pointer. \\
+\hline
+{\em value} & Az új érték. A függvényben ezzel kellene módosítani a változó értékét, ez még nem történik meg. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em parameter} & Felhasználói paraméter (nincs használva). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mms\+Data\+Access\+Error A módosítás sikerességét jelző érték. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_ab8b8a4ff5ebad33fa13707b678e43630}\label{server__example__access__control_8c_ab8b8a4ff5ebad33fa13707b678e43630}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!connectionHandler@{connectionHandler}}
+\index{connectionHandler@{connectionHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{connectionHandler()}{connectionHandler()}}
+{\footnotesize\ttfamily static void connection\+Handler (\begin{DoxyParamCaption}\item[{Ied\+Server}]{self,  }\item[{Client\+Connection}]{connection,  }\item[{bool}]{connected,  }\item[{void $\ast$}]{parameter }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A kliens-\/szerver kapcsolatért felelős függvény. Gondoskodik a kapcsolatok létrejöveteléről és bontásáról, valamint az esetleges TLS titkosításról is. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Az Ied\+Server példánya. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em connected} & Bit, amely jelzi, hogy van-\/e kapcsolat, vagy nincs. \\
+\hline
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{server__example__access__control_8c_a37bde1b7840c1c42a52bd21a3e918f25}\label{server__example__access__control_8c_a37bde1b7840c1c42a52bd21a3e918f25}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!controlBlockAccessHandler@{controlBlockAccessHandler}}
+\index{controlBlockAccessHandler@{controlBlockAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{controlBlockAccessHandler()}{controlBlockAccessHandler()}}
+{\footnotesize\ttfamily static bool control\+Block\+Access\+Handler (\begin{DoxyParamCaption}\item[{void $\ast$}]{parameter,  }\item[{Client\+Connection}]{connection,  }\item[{ACSIClass}]{acsi\+Class,  }\item[{Logical\+Device $\ast$}]{ld,  }\item[{Logical\+Node $\ast$}]{ln,  }\item[{const char $\ast$}]{object\+Name,  }\item[{const char $\ast$}]{sub\+Object\+Name,  }\item[{Ied\+Server\+\_\+\+Control\+Block\+Access\+Type}]{access\+Type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A függvény az LDAP-\/ból lekért jogosultságok alapján eldönti, hogy van-\/e joga a kliensnek a Reporting vagy Controlling objektumokat írni, vagy olvasni. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em acsi\+Class} & Az írandó-\/olvasandó ACSI-\/hoz tartozó objektum. \\
+\hline
+{\em ld} & A logial device-\/hoz tartozó objektum. \\
+\hline
+{\em ln} & A logical node-\/hoz tartozó objektum. \\
+\hline
+{\em object\+Name} & Az objektum neve. \\
+\hline
+{\em sub\+Object\+Name} & Az alobjektum neve (opcionális). \\
+\hline
+{\em access\+Type} & A hozzáférés típusa (read/write). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Sikeres művelet esetén true-\/val tér vissza. 
+
+false Sikertelen művelet esetén false-\/szal tér vissza. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_a44dca23310c03d7cb6e89d6326b13fb9}\label{server__example__access__control_8c_a44dca23310c03d7cb6e89d6326b13fb9}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!controlHandlerForBinaryOutput@{controlHandlerForBinaryOutput}}
+\index{controlHandlerForBinaryOutput@{controlHandlerForBinaryOutput}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{controlHandlerForBinaryOutput()}{controlHandlerForBinaryOutput()}}
+{\footnotesize\ttfamily static Control\+Handler\+Result control\+Handler\+For\+Binary\+Output (\begin{DoxyParamCaption}\item[{Control\+Action}]{action,  }\item[{void $\ast$}]{parameter,  }\item[{Mms\+Value $\ast$}]{value,  }\item[{bool}]{test }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Amikor a kliens ACSI Control művelete szeretne végezni, ez a függvény fut le. Feladata, hogy frissítse az objektum állapotát és logolja a frissítés időpontját is. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em action} & A vezérlés típusa. \\
+\hline
+{\em parameter} & Az adatmodell-\/objeuktum mutatója. \\
+\hline
+{\em value} & A kliens által küldött új érték. \\
+\hline
+{\em test} & Bit, amellyel be lehet állítani, hogy a függvényt valóban használni szeretnénk-\/e, vagy sem. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Control\+Handler\+Result libiec61850 által deklarált Control\+Handler\+Result típusú változó, amely a módosítás állapotáról ad visszajelzést. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_a5ccaf896a7ff8c7ae023479afe60bd0a}\label{server__example__access__control_8c_a5ccaf896a7ff8c7ae023479afe60bd0a}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!dataSetAccessHandler@{dataSetAccessHandler}}
+\index{dataSetAccessHandler@{dataSetAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{dataSetAccessHandler()}{dataSetAccessHandler()}}
+{\footnotesize\ttfamily static bool data\+Set\+Access\+Handler (\begin{DoxyParamCaption}\item[{void $\ast$}]{parameter,  }\item[{Client\+Connection}]{connection,  }\item[{Ied\+Server\+\_\+\+Data\+Set\+Operation}]{operation,  }\item[{const char $\ast$}]{dataset\+Ref }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Szabályozza az adatkészletek elérését. Mivel olvasáshoz, illetve az adatok módosításához és törléséhez más-\/más szintű jogkör szükséges, ezért ezt szükséges egy függvénnyel ellenőrizni. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em operation} & A végrehajtandó művelet típusa. \\
+\hline
+{\em dataset\+Ref} & Az érintett adatkészletre való szöveges hivatkozás. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Ha a kliens rendelkezik a szükséges jogosultsággal, true-\/val tér vissza. 
+
+false Ha a kliens nem rendelkezik a szükséges jogosultsággal, false-\/szal tér vissza. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_af0411754749f22809b0e295be398451d}\label{server__example__access__control_8c_af0411754749f22809b0e295be398451d}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!directoryAccessHandler@{directoryAccessHandler}}
+\index{directoryAccessHandler@{directoryAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{directoryAccessHandler()}{directoryAccessHandler()}}
+{\footnotesize\ttfamily static bool directory\+Access\+Handler (\begin{DoxyParamCaption}\item[{void $\ast$}]{parameter,  }\item[{Client\+Connection}]{connection,  }\item[{Ied\+Server\+\_\+\+Directory\+Category}]{category,  }\item[{Logical\+Device $\ast$}]{logical\+Device }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Ez a függvény ellenőrzi, hogy a kliensnek van-\/e joga az objektumokat tartalmazó directory feltérképezésére. Például, hogy tud-\/e Logical Device-\/t, Data\+Set-\/et, vagy adatokat listázni. Kilistázza az LD-\/ket, a Data\+Seteket, a Data-\/kat és a Logokat, ha a kliens rendelkezik RIGHT\+\_\+\+VIEW joggal. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em category} & Beépített típus, amely a kiírandó adat jellegét tartalmazza. \\
+\hline
+{\em logical\+Device} & a Logical Device, aminek a nevét ki szeretnénk íratni. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true True-\/val tér vissza, ha a kliensnek van joga kiíratni az adatokat. 
+
+false False-\/szal tér vissza, ha a kliensnek nincs joga kiírani az adatokat. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_ae8b142fc445e08e0a0d85a6f0f67a15f}\label{server__example__access__control_8c_ae8b142fc445e08e0a0d85a6f0f67a15f}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!extractCNFromDer@{extractCNFromDer}}
+\index{extractCNFromDer@{extractCNFromDer}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{extractCNFromDer()}{extractCNFromDer()}}
+{\footnotesize\ttfamily static bool extract\+CNFrom\+Der (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t $\ast$}]{cert\+Der,  }\item[{size\+\_\+t}]{cert\+Len,  }\item[{char $\ast$}]{cn\+Buf,  }\item[{size\+\_\+t}]{cn\+Buf\+Len }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A függvény a klienstől kapott cert-\/ből kiolvassa a CN (common name) értékét. Létrehoz egy x509 cert típusú változót -\/$>$ ha sikertelen, kilép a függvényből Ha sikeres, megpróbálja kiolvasni a cert-\/ből a \textquotesingle{}name\textquotesingle{} field-\/et. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cert\+Der} & A tanúsítvány bináris formája. \\
+\hline
+{\em cert\+Len} & A tanúsítvány hossza. \\
+\hline
+{\em cn\+Buf} & Karakterosozat, ahova a kinyert CN kerül. \\
+\hline
+{\em cn\+Buf\+Len} & A kinyert CN hossza. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Sikeres találat esetén true-\/val tér vissza. 
+
+false Sikertelen találat esetén false-\/szal tér vissza. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_ac22857a4587165007e1e409bd5995766}\label{server__example__access__control_8c_ac22857a4587165007e1e409bd5995766}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!getRightsFromConnection@{getRightsFromConnection}}
+\index{getRightsFromConnection@{getRightsFromConnection}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{getRightsFromConnection()}{getRightsFromConnection()}}
+{\footnotesize\ttfamily static uint32\+\_\+t get\+Rights\+From\+Connection (\begin{DoxyParamCaption}\item[{Client\+Connection}]{connection }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Visszaadja a paraméterként megadott kapcsolathoz tartozó Security\+Context-\/ben lévő rights-\/ot, ami 32 biten tárolja a jogokat. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em connection} & A klien-\/szerver kapcsolatot tartalmazó objektum. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t A kliens Security\+Context-\/jének a right értéke. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_af189975138b4ee7d515f95b53f4ddb82}\label{server__example__access__control_8c_af189975138b4ee7d515f95b53f4ddb82}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!listObjectsAccessHandler@{listObjectsAccessHandler}}
+\index{listObjectsAccessHandler@{listObjectsAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{listObjectsAccessHandler()}{listObjectsAccessHandler()}}
+{\footnotesize\ttfamily static bool list\+Objects\+Access\+Handler (\begin{DoxyParamCaption}\item[{void $\ast$}]{parameter,  }\item[{Client\+Connection}]{connection,  }\item[{ACSIClass}]{acsi\+Class,  }\item[{Logical\+Device $\ast$}]{ld,  }\item[{Logical\+Node $\ast$}]{ln,  }\item[{const char $\ast$}]{object\+Name,  }\item[{const char $\ast$}]{sub\+Object\+Name,  }\item[{Functional\+Constraint}]{fc }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A függvény azt ellenőrzi, hogy a kliensnek van-\/e joga megtekinteni az objektumokat. A paraméterként megadott Client\+Connection-\/ből kiszedi a jogokat és ha benne van a RIGHT\+\_\+\+WRITE, akkor engedélyezi az olvasást. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em acsi\+Class} & Az olvasandó ACSI-\/hoz tartozó objektum. \\
+\hline
+{\em ld} & A kilistázandó Logial Device-\/hoz tartozó objektum. \\
+\hline
+{\em ln} & A kilistázandó Logial Node-\/hoz tartozó objektum. \\
+\hline
+{\em object\+Name} & Az objektum neve. \\
+\hline
+{\em sub\+Object\+Name} & Az alobjektum (ha van ilyen, nem mindig alkalmazzák). \\
+\hline
+{\em fc} & Functional Contstraint. A 61850-\/hez tartozó, tulajdonságleíró attribútum. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true True-\/val tér vissza, ha a listázás elvégezhező az adott kliens számára. 
+
+false False-\/szal tér vissza, ha a listázás a kliens jogköréhez nem tartozik hozzá. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_a3c04138a5bfe5d72780bb7e82a18e627}\label{server__example__access__control_8c_a3c04138a5bfe5d72780bb7e82a18e627}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!main@{main}}
+\index{main@{main}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char $\ast$$\ast$}]{argv }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{server__example__access__control_8c_a4f6c9865ad5b886b862e046a3a782986}\label{server__example__access__control_8c_a4f6c9865ad5b886b862e046a3a782986}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!printRoles@{printRoles}}
+\index{printRoles@{printRoles}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{printRoles()}{printRoles()}}
+{\footnotesize\ttfamily static void print\+Roles (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structSecurityContext}{Security\+Context}} $\ast$}]{ctx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A paraméterként megadott Security\+Context-\/ben lévő jogköröket írja ki a konzolra. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ctx} & A kliens inicializálásakor létrejövő \mbox{\hyperlink{structSecurityContext}{Security\+Context}}. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{server__example__access__control_8c_a271a9e9a6ab54a9e97baed041a785d96}\label{server__example__access__control_8c_a271a9e9a6ab54a9e97baed041a785d96}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!rcbEventHandler@{rcbEventHandler}}
+\index{rcbEventHandler@{rcbEventHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{rcbEventHandler()}{rcbEventHandler()}}
+{\footnotesize\ttfamily static void rcb\+Event\+Handler (\begin{DoxyParamCaption}\item[{void $\ast$}]{parameter,  }\item[{Report\+Control\+Block $\ast$}]{rcb,  }\item[{Client\+Connection}]{connection,  }\item[{Ied\+Server\+\_\+\+RCBEvent\+Type}]{event,  }\item[{const char $\ast$}]{parameter\+Name,  }\item[{Mms\+Data\+Access\+Error}]{service\+Error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A naplózáshoz tartozó handler. Az event paraméter alapján eldönti, hogy az adott eseményt engedélyezni, esetleg írni-\/olvasni szeretné-\/e a kliens. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+{\em rcb} & Az RCB objektum, amelyet a függvényben írni/olvasni/engedélyezni fog a kliens. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em event} & A beavatkozás típusa (írás/olvasás/stb.). \\
+\hline
+{\em parameter\+Name} & A módosított paraméter neve. \\
+\hline
+{\em service\+Error} & A művelet eredményét jelző hibakód. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{server__example__access__control_8c_a08f2b8994a95504ba5b0c174109377e4}\label{server__example__access__control_8c_a08f2b8994a95504ba5b0c174109377e4}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!readAccessHandler@{readAccessHandler}}
+\index{readAccessHandler@{readAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{readAccessHandler()}{readAccessHandler()}}
+{\footnotesize\ttfamily static Mms\+Data\+Access\+Error read\+Access\+Handler (\begin{DoxyParamCaption}\item[{Logical\+Device $\ast$}]{ld,  }\item[{Logical\+Node $\ast$}]{ln,  }\item[{Data\+Object $\ast$}]{data\+Object,  }\item[{Functional\+Constraint}]{fc,  }\item[{Client\+Connection}]{connection,  }\item[{void $\ast$}]{parameter }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Ez a függvény akkor fut le, amikor a kliens egy adatot akar kiolvasni. Ellenőrzi, hogy a kliens rendelkezik-\/e a RIGHT\+\_\+\+READ jogosultsággal és, ha igen, abban az esetben engedélyezi az objektum kiolvasását. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ld} & Kiolvasandó Logical Device-\/ra mutató pointer. \\
+\hline
+{\em ln} & Kiolvasandó Logical Node-\/ra mutató pointer. \\
+\hline
+{\em data\+Object} & Kiolvasandó Data-\/ra mutató pointer. \\
+\hline
+{\em fc} & Functional Contstraint. A 61850-\/hez tartozó, tulajdonságleíró attribútum. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em parameter} & Felhasználói paraméter, nincs használva. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mms\+Data\+Access\+Error A módosítás sikerességét jelző érték. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_a515efc2c5aed6b3a87425c3524d5631b}\label{server__example__access__control_8c_a515efc2c5aed6b3a87425c3524d5631b}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!securityWriteAccessHandler@{securityWriteAccessHandler}}
+\index{securityWriteAccessHandler@{securityWriteAccessHandler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{securityWriteAccessHandler()}{securityWriteAccessHandler()}}
+{\footnotesize\ttfamily static Mms\+Data\+Access\+Error security\+Write\+Access\+Handler (\begin{DoxyParamCaption}\item[{Data\+Attribute $\ast$}]{data\+Attribute,  }\item[{Mms\+Value $\ast$}]{value,  }\item[{Client\+Connection}]{connection,  }\item[{void $\ast$}]{parameter }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+A biztonsági beállítások módosításához szükséges callback függvény. Ez korlátozza a hozzáférést az olyan attribútumokhoz, amelyek nagyobb biztonságot igényelnek (hozzáférési listák, biztonsági naplók). Csak a RIGHT\+\_\+\+SECURITY jogosultsággal rendelkező kliens kaphat ehhez jogot. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data\+Attribute} & A módosítandó attribútumra mutató pointer. \\
+\hline
+{\em value} & Az új érték. A függvényben ezzel kellene módosítani a változó értékét, ez még nem történik meg. \\
+\hline
+{\em connection} & A kliens-\/szerver kapcsolathoz tartozó objektum. \\
+\hline
+{\em parameter} & Felhasználói paraméter (nincs használva). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mms\+Data\+Access\+Error A módosítás sikerességét jelző érték. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{server__example__access__control_8c_aa0bd1ed4ed81822b72a2b4fb9acba63f}\label{server__example__access__control_8c_aa0bd1ed4ed81822b72a2b4fb9acba63f}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!sigint\_handler@{sigint\_handler}}
+\index{sigint\_handler@{sigint\_handler}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{sigint\_handler()}{sigint\_handler()}}
+{\footnotesize\ttfamily void sigint\+\_\+handler (\begin{DoxyParamCaption}\item[{int}]{signal\+Id }\end{DoxyParamCaption})}
+
+
+
+Megszakítási kéréseket kezelő függvény. Ctrl+C esetén a kilépés előtt felszabadítja az szükséges erőforrásokat, meggátolva ezzel a helytelen kilépést. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em signal\+Id} & Rendszerüzenet azonosítója. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{server__example__access__control_8c_abbb0104d683358d125c4bb90a16a4e78}\label{server__example__access__control_8c_abbb0104d683358d125c4bb90a16a4e78}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!iedServer@{iedServer}}
+\index{iedServer@{iedServer}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{iedServer}{iedServer}}
+{\footnotesize\ttfamily Ied\+Server ied\+Server = NULL\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{server__example__access__control_8c_a2f45113638a0b749a8a205d2cd7fb42b}\label{server__example__access__control_8c_a2f45113638a0b749a8a205d2cd7fb42b}} 
+\index{server\_example\_access\_control.c@{server\_example\_access\_control.c}!running@{running}}
+\index{running@{running}!server\_example\_access\_control.c@{server\_example\_access\_control.c}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily int running = 0\hspace{0.3cm}{\ttfamily [static]}}
+

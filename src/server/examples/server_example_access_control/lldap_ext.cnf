@@ -1,0 +1,2 @@
+subjectAltName=DNS:localhost,DNS:lldap,DNS:scada,IP:127.0.0.1
+extendedKeyUsage=serverAuth

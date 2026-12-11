@@ -1,0 +1,53 @@
+\hypertarget{structSecurityContext}{}\doxysection{Security\+Context Struct Reference}
+\label{structSecurityContext}\index{SecurityContext@{SecurityContext}}
+
+
+Miután az LDAP lekérdezés megtörtént a get\+\_\+roles\+\_\+from\+\_\+ldap-\/pal, utána a program egy Security\+Context-\/ben struktúrában tárolja a klienshez tartozó RBAC attribútumokat.  
+
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{structSecurityContext_a3e789ad701d5c7028ea9deb613f28c9e}{cn}} \mbox{[}256\mbox{]}
+\item 
+int \mbox{\hyperlink{structSecurityContext_a5d2f7939c0599fb00c89932e55425c97}{role\+Ids}} \mbox{[}\mbox{\hyperlink{rbac__ldap_8h_af8aac6c5e437bdaa4be57cb7e03341e6}{MAX\+\_\+\+LDAP\+\_\+\+ROLES}}\mbox{]}
+\item 
+size\+\_\+t \mbox{\hyperlink{structSecurityContext_a8e22b31e00e4c7d7e5251bc89bd505c4}{role\+Count}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structSecurityContext_a9b75462e35ce479d0abe8848c59f6ed7}{rights}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Miután az LDAP lekérdezés megtörtént a get\+\_\+roles\+\_\+from\+\_\+ldap-\/pal, utána a program egy Security\+Context-\/ben struktúrában tárolja a klienshez tartozó RBAC attribútumokat. 
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structSecurityContext_a3e789ad701d5c7028ea9deb613f28c9e}\label{structSecurityContext_a3e789ad701d5c7028ea9deb613f28c9e}} 
+\index{SecurityContext@{SecurityContext}!cn@{cn}}
+\index{cn@{cn}!SecurityContext@{SecurityContext}}
+\doxysubsubsection{\texorpdfstring{cn}{cn}}
+{\footnotesize\ttfamily char Security\+Context\+::cn\mbox{[}256\mbox{]}}
+
+\mbox{\Hypertarget{structSecurityContext_a9b75462e35ce479d0abe8848c59f6ed7}\label{structSecurityContext_a9b75462e35ce479d0abe8848c59f6ed7}} 
+\index{SecurityContext@{SecurityContext}!rights@{rights}}
+\index{rights@{rights}!SecurityContext@{SecurityContext}}
+\doxysubsubsection{\texorpdfstring{rights}{rights}}
+{\footnotesize\ttfamily uint32\+\_\+t Security\+Context\+::rights}
+
+\mbox{\Hypertarget{structSecurityContext_a8e22b31e00e4c7d7e5251bc89bd505c4}\label{structSecurityContext_a8e22b31e00e4c7d7e5251bc89bd505c4}} 
+\index{SecurityContext@{SecurityContext}!roleCount@{roleCount}}
+\index{roleCount@{roleCount}!SecurityContext@{SecurityContext}}
+\doxysubsubsection{\texorpdfstring{roleCount}{roleCount}}
+{\footnotesize\ttfamily size\+\_\+t Security\+Context\+::role\+Count}
+
+\mbox{\Hypertarget{structSecurityContext_a5d2f7939c0599fb00c89932e55425c97}\label{structSecurityContext_a5d2f7939c0599fb00c89932e55425c97}} 
+\index{SecurityContext@{SecurityContext}!roleIds@{roleIds}}
+\index{roleIds@{roleIds}!SecurityContext@{SecurityContext}}
+\doxysubsubsection{\texorpdfstring{roleIds}{roleIds}}
+{\footnotesize\ttfamily int Security\+Context\+::role\+Ids\mbox{[}\mbox{\hyperlink{rbac__ldap_8h_af8aac6c5e437bdaa4be57cb7e03341e6}{MAX\+\_\+\+LDAP\+\_\+\+ROLES}}\mbox{]}}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{server__example__access__control_8c}{server\+\_\+example\+\_\+access\+\_\+control.\+c}}\end{DoxyCompactItemize}

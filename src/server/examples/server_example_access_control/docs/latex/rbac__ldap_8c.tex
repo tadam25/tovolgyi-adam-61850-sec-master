@@ -1,0 +1,241 @@
+\hypertarget{rbac__ldap_8c}{}\doxysection{rbac\+\_\+ldap.\+c File Reference}
+\label{rbac__ldap_8c}\index{rbac\_ldap.c@{rbac\_ldap.c}}
+{\ttfamily \#include \char`\"{}rbac\+\_\+ldap.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$ldap.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for rbac\+\_\+ldap.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{rbac__ldap_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{rbac__ldap_8c_a3335f4246183bf189f94cbf6d1251b9a}{get\+\_\+rights\+\_\+for\+\_\+role}} (int role\+ID)
+\begin{DoxyCompactList}\small\item\em A jogkörhöz tartozó ID alapján bitshift módszerrel össze vagyolja a jogkörhöz tartozó jogosultságokat. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{rbac__ldap_8c_af37fdf7c8dcfa9f5bd3b0a97f6a1dafd}{has\+\_\+rights}} (uint32\+\_\+t rights, uint32\+\_\+t required\+\_\+right)
+\begin{DoxyCompactList}\small\item\em Egyik bemenete a jog, amely az adott feladathoz kell (pl.\+: file írás/olvasás), másik bemenete a klienshez tartozó rights értéke. Ellenőrzi, hogy a kettő fedi-\/e egymást. \end{DoxyCompactList}\item 
+static const char $\ast$ \mbox{\hyperlink{rbac__ldap_8c_af4c025ae9b19b903cf8d319a7ea3a85f}{get\+\_\+env\+\_\+or\+\_\+default}} (const char $\ast$name, const char $\ast$default\+Value)
+\begin{DoxyCompactList}\small\item\em Beállítja a környezeti változókat a program futásához. Ha van beállított alapérték, azt használja, ha nincs, akkor a paraméterként megadott name-\/et. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{rbac__ldap_8c_a7c3b6e4919ce596392a02e7d31aede1c}{ldap\+\_\+escape\+\_\+filter\+\_\+value}} (const char $\ast$input, char $\ast$output, size\+\_\+t output\+Size)
+\begin{DoxyCompactList}\small\item\em Vannak olyan karakterek, amelyeket egy LDAP-\/lekérdezés nem úgy értelmez, ahogy azt mi gondoljuk Emiatt bizonyos karaktereket meg kell változtatni, hogy a bind sikeres legyen. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{rbac__ldap_8c_ad685172afbe02048dfe0b681858dc601}{role\+\_\+id\+\_\+from\+\_\+group\+\_\+name}} (const char $\ast$group\+Name)
+\begin{DoxyCompactList}\small\item\em Az LLDAP-\/ban a jogkörök csoportokként vannak elmentve. Amikor a csoportokon végigiterálok a bind-\/ban, a csoportok neveit ID-\/vá alakítom, majd ezeket mentem el. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{rbac__ldap_8c_afb100b8d89c54738dd18e575dc17ecc2}{role\+\_\+already\+\_\+present}} (const \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$role\+Set, int role\+ID)
+\begin{DoxyCompactList}\small\item\em Biztonsági okokból ellenőrizni kell, hogy egy kliens nem tartozik-\/e véletlen ugyanahhoz a csoporthoz többször. A függvény végigiterál az Ldap\+Role\+Set-\/ben lévő role\+ID-\/kon. Ha megtalálja benne az aktuális értéket, akkor hibát dob. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{rbac__ldap_8c_af03d4b055f98a7965e41508d0289e3e3}{find\+\_\+user\+\_\+dn}} (LDAP $\ast$ld, const char $\ast$people\+Base\+Dn, const char $\ast$username, char $\ast$user\+Dn\+Buf, size\+\_\+t user\+Dn\+Buf\+Size)
+\begin{DoxyCompactList}\small\item\em Megkeresei a felhasználóhoz tartozó teljes elérési utat (DN). Két lépésben tudja ezt megtenni. Először a teljes elérési út (uid) alapján szűr. Ha így nincs találat, név (CN) alapján is keresést indít. Ha megtalálta a DN-\/t, egyből kicseréli a helytelen karakereket az ldap\+\_\+escape\+\_\+filter\+\_\+value függvénnyel. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{rbac__ldap_8c_a40b47353f5fc6cf4e68d66b637e7fad3}{load\+\_\+roles\+\_\+from\+\_\+groups}} (LDAP $\ast$ld, const char $\ast$groups\+Base\+Dn, const char $\ast$user\+Dn, \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$role\+Set)
+\begin{DoxyCompactList}\small\item\em Végigiterál a csoportokon. Ha talál olyan csoportot, amelynek tagja a kliens, annak a csoportnak a nevét átalakítja role\+ID-\/vá, és a role\+ID-\/t, valamint a hozzá tartozó jogköröket elmenti a klien \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrájába. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{rbac__ldap_8c_ad0655ba9fa24d4e4a0ade96661614f15}{get\+\_\+roles\+\_\+from\+\_\+ldap}} (const char $\ast$username, \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$role\+Set)
+\begin{DoxyCompactList}\small\item\em Az előző függvények itt \char`\"{}érnek össze\char`\"{}. A környezeti változók alapján kiépít egy LDAP kapcsolatot. Elvégzi a bind-\/ot, majd megkeresi a kliens DN-\/jét, ezután lekéri a hozzá tartozó jogköröket, amelyek adatait egy \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrába menti ki. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{rbac__ldap_8c_af03d4b055f98a7965e41508d0289e3e3}\label{rbac__ldap_8c_af03d4b055f98a7965e41508d0289e3e3}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!find\_user\_dn@{find\_user\_dn}}
+\index{find\_user\_dn@{find\_user\_dn}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{find\_user\_dn()}{find\_user\_dn()}}
+{\footnotesize\ttfamily static bool find\+\_\+user\+\_\+dn (\begin{DoxyParamCaption}\item[{LDAP $\ast$}]{ld,  }\item[{const char $\ast$}]{people\+Base\+Dn,  }\item[{const char $\ast$}]{username,  }\item[{char $\ast$}]{user\+Dn\+Buf,  }\item[{size\+\_\+t}]{user\+Dn\+Buf\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Megkeresei a felhasználóhoz tartozó teljes elérési utat (DN). Két lépésben tudja ezt megtenni. Először a teljes elérési út (uid) alapján szűr. Ha így nincs találat, név (CN) alapján is keresést indít. Ha megtalálta a DN-\/t, egyből kicseréli a helytelen karakereket az ldap\+\_\+escape\+\_\+filter\+\_\+value függvénnyel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ld} & LDAP kapcsolat objektuma \\
+\hline
+{\em people\+Base\+Dn} & A keresés bázis útvonala, ahonnan a keresést indítja. \\
+\hline
+{\em username} & A keresett név. \\
+\hline
+{\em user\+Dn\+Buf} & A megtalált név tárolására szükséges puffer. \\
+\hline
+{\em user\+Dn\+Buf\+Size} & A puffer mérete bájtban. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Sikeres találat esetén true-\/val tér vissza. 
+
+false Sikertelen találat esetén false-\/szal tér vissza. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_af4c025ae9b19b903cf8d319a7ea3a85f}\label{rbac__ldap_8c_af4c025ae9b19b903cf8d319a7ea3a85f}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!get\_env\_or\_default@{get\_env\_or\_default}}
+\index{get\_env\_or\_default@{get\_env\_or\_default}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{get\_env\_or\_default()}{get\_env\_or\_default()}}
+{\footnotesize\ttfamily static const char$\ast$ get\+\_\+env\+\_\+or\+\_\+default (\begin{DoxyParamCaption}\item[{const char $\ast$}]{name,  }\item[{const char $\ast$}]{default\+Value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Beállítja a környezeti változókat a program futásához. Ha van beállított alapérték, azt használja, ha nincs, akkor a paraméterként megadott name-\/et. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Ha nincs alapérték beállítva, ez lesz a környezeti változó értéke. \\
+\hline
+{\em default\+Value} & Alapérték, amelyet a program használ. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+const char$\ast$ A környezeti változó, amit a program véglegesen használ. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_a3335f4246183bf189f94cbf6d1251b9a}\label{rbac__ldap_8c_a3335f4246183bf189f94cbf6d1251b9a}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!get\_rights\_for\_role@{get\_rights\_for\_role}}
+\index{get\_rights\_for\_role@{get\_rights\_for\_role}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{get\_rights\_for\_role()}{get\_rights\_for\_role()}}
+{\footnotesize\ttfamily uint32\+\_\+t get\+\_\+rights\+\_\+for\+\_\+role (\begin{DoxyParamCaption}\item[{int}]{role\+ID }\end{DoxyParamCaption})}
+
+
+
+A jogkörhöz tartozó ID alapján bitshift módszerrel össze vagyolja a jogkörhöz tartozó jogosultságokat. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em role\+ID} & A jogkörhöz tartozó ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t a bitshift végeredményeként kapott 32 bites szám. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_ad0655ba9fa24d4e4a0ade96661614f15}\label{rbac__ldap_8c_ad0655ba9fa24d4e4a0ade96661614f15}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!get\_roles\_from\_ldap@{get\_roles\_from\_ldap}}
+\index{get\_roles\_from\_ldap@{get\_roles\_from\_ldap}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{get\_roles\_from\_ldap()}{get\_roles\_from\_ldap()}}
+{\footnotesize\ttfamily bool get\+\_\+roles\+\_\+from\+\_\+ldap (\begin{DoxyParamCaption}\item[{const char $\ast$}]{username,  }\item[{\mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$}]{role\+Set }\end{DoxyParamCaption})}
+
+
+
+Az előző függvények itt \char`\"{}érnek össze\char`\"{}. A környezeti változók alapján kiépít egy LDAP kapcsolatot. Elvégzi a bind-\/ot, majd megkeresi a kliens DN-\/jét, ezután lekéri a hozzá tartozó jogköröket, amelyek adatait egy \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrába menti ki. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em username} & A keresendő kliens neve. \\
+\hline
+{\em role\+Set} & A kapcsolat felépítése alatt használt struktúra, amely az RBAC adatokat tartalmazza. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true True-\/val tér vissza, ha sikeres volt a klienshez tartozó jogkörök azonosítása. 
+
+false Ha bármely bemenet üres
+\begin{DoxyItemize}
+\item ha nem sikerült az LDAP kapcsolat kiépítése, vagy a bind
+\item esetleg a klienst nem lehetett megtalálni és nincs hozzárendelve csoport, false-\/szal tér vissza. 
+\end{DoxyItemize}
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_af37fdf7c8dcfa9f5bd3b0a97f6a1dafd}\label{rbac__ldap_8c_af37fdf7c8dcfa9f5bd3b0a97f6a1dafd}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!has\_rights@{has\_rights}}
+\index{has\_rights@{has\_rights}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{has\_rights()}{has\_rights()}}
+{\footnotesize\ttfamily bool has\+\_\+rights (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{rights,  }\item[{uint32\+\_\+t}]{required\+\_\+right }\end{DoxyParamCaption})}
+
+
+
+Egyik bemenete a jog, amely az adott feladathoz kell (pl.\+: file írás/olvasás), másik bemenete a klienshez tartozó rights értéke. Ellenőrzi, hogy a kettő fedi-\/e egymást. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rights} & A kliens jogai. \\
+\hline
+{\em required\+\_\+right} & A szükséges jogosultság, amely a feladathoz kell. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true A kliens jogosult a feladatra 
+
+false A kliens nem jogosult a feladatra. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_a7c3b6e4919ce596392a02e7d31aede1c}\label{rbac__ldap_8c_a7c3b6e4919ce596392a02e7d31aede1c}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!ldap\_escape\_filter\_value@{ldap\_escape\_filter\_value}}
+\index{ldap\_escape\_filter\_value@{ldap\_escape\_filter\_value}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{ldap\_escape\_filter\_value()}{ldap\_escape\_filter\_value()}}
+{\footnotesize\ttfamily static int ldap\+\_\+escape\+\_\+filter\+\_\+value (\begin{DoxyParamCaption}\item[{const char $\ast$}]{input,  }\item[{char $\ast$}]{output,  }\item[{size\+\_\+t}]{output\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Vannak olyan karakterek, amelyeket egy LDAP-\/lekérdezés nem úgy értelmez, ahogy azt mi gondoljuk Emiatt bizonyos karaktereket meg kell változtatni, hogy a bind sikeres legyen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em input} & bemeneti karaktersorozat \\
+\hline
+{\em output} & kimeneti karaktersorozat escape-\/elés után \\
+\hline
+{\em output\+Size} & a kimeneti karaktersorozat mérete \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int sikeres visszatérés esetén 0, sikertelen esetén -\/1 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_a40b47353f5fc6cf4e68d66b637e7fad3}\label{rbac__ldap_8c_a40b47353f5fc6cf4e68d66b637e7fad3}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!load\_roles\_from\_groups@{load\_roles\_from\_groups}}
+\index{load\_roles\_from\_groups@{load\_roles\_from\_groups}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{load\_roles\_from\_groups()}{load\_roles\_from\_groups()}}
+{\footnotesize\ttfamily static bool load\+\_\+roles\+\_\+from\+\_\+groups (\begin{DoxyParamCaption}\item[{LDAP $\ast$}]{ld,  }\item[{const char $\ast$}]{groups\+Base\+Dn,  }\item[{const char $\ast$}]{user\+Dn,  }\item[{\mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$}]{role\+Set }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Végigiterál a csoportokon. Ha talál olyan csoportot, amelynek tagja a kliens, annak a csoportnak a nevét átalakítja role\+ID-\/vá, és a role\+ID-\/t, valamint a hozzá tartozó jogköröket elmenti a klien \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} struktúrájába. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ld} & LDAP kapcsolat objektuma. \\
+\hline
+{\em groups\+Base\+Dn} & A keresett bázis útvonala, ahonnan a keresést indítja. \\
+\hline
+{\em user\+Dn} & A kliens DN-\/je (teljes elérési útvonala). \\
+\hline
+{\em role\+Set} & A kapcsolat felépítése alatt használt struktúra, amely az RBAC adatokat tartalmazza. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Ha van találat, true-\/val tér vissza. 
+
+false Ha bármely hiba miatt a kliens keresése vagy a csoportok keresése hibár, false-\/szal tér vissza. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_afb100b8d89c54738dd18e575dc17ecc2}\label{rbac__ldap_8c_afb100b8d89c54738dd18e575dc17ecc2}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!role\_already\_present@{role\_already\_present}}
+\index{role\_already\_present@{role\_already\_present}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{role\_already\_present()}{role\_already\_present()}}
+{\footnotesize\ttfamily static bool role\+\_\+already\+\_\+present (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLdapRoleSet}{Ldap\+Role\+Set}} $\ast$}]{role\+Set,  }\item[{int}]{role\+ID }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Biztonsági okokból ellenőrizni kell, hogy egy kliens nem tartozik-\/e véletlen ugyanahhoz a csoporthoz többször. A függvény végigiterál az Ldap\+Role\+Set-\/ben lévő role\+ID-\/kon. Ha megtalálja benne az aktuális értéket, akkor hibát dob. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em role\+Set} & A kapcsolat felépítése alatt használt struktúra, amely az RBAC adatokat tartalmazza. \\
+\hline
+{\em role\+ID} & Az akutális, ellenőrizendő jogkör ID-\/ja. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Igazzal tér vissza, ha már szerepel előzőleg ebben a jogkörben. 
+
+false Hamissal tér vissza, ha még nem szerepel a jogkörben. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{rbac__ldap_8c_ad685172afbe02048dfe0b681858dc601}\label{rbac__ldap_8c_ad685172afbe02048dfe0b681858dc601}} 
+\index{rbac\_ldap.c@{rbac\_ldap.c}!role\_id\_from\_group\_name@{role\_id\_from\_group\_name}}
+\index{role\_id\_from\_group\_name@{role\_id\_from\_group\_name}!rbac\_ldap.c@{rbac\_ldap.c}}
+\doxysubsubsection{\texorpdfstring{role\_id\_from\_group\_name()}{role\_id\_from\_group\_name()}}
+{\footnotesize\ttfamily static int role\+\_\+id\+\_\+from\+\_\+group\+\_\+name (\begin{DoxyParamCaption}\item[{const char $\ast$}]{group\+Name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Az LLDAP-\/ban a jogkörök csoportokként vannak elmentve. Amikor a csoportokon végigiterálok a bind-\/ban, a csoportok neveit ID-\/vá alakítom, majd ezeket mentem el. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em group\+Name} & A csoport nevét tartalmazó string. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int A csoporthoz tartozó ID. 
+\end{DoxyReturn}
